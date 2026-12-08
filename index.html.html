@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BVB vs Bayern</title>
+<style>
+body { background: black; color: white; text-align: center; font-family: Arial; }
+h1 { font-size: 40px; }
+.live { color: #00ff00; font-weight: bold; }
+.score { font-size: 50px; font-weight: bold; }
+.BVB { color: yellow; }
+.Bayern { color: orange; }
+button { padding: 15px 25px; font-size: 18px; margin: 10px; cursor: pointer; border: none; border-radius: 10px; }
+.btn-BVB { background: yellow; color: black; }
+.btn-Bayern { background: red; color: white; }
+.btn-poll { background: white; color: black; }
+</style>
+</head>
+<body>
+
+<h1>BVB vs Bayern</h1>
+<p class="live">LIVE - 2nd Half</p>
+
+<p class="score"><span class="BVB">BVB <span id="BVBScore">0</span></span> - <span class="Bayern">Bayern <span id="BayernScore">0</span></span></p>
+
+<h3>Score Buttons</h3>
+<button class="btn-BVB" onclick="addGoal('BVB')">BVB GOAL +1</button>
+<button class="btn-Bayern" onclick="addGoal('Bayern')">Bayern GOAL +1</button>
+
+<h3>Fan Poll: Who Wins?</h3>
+<button class="btn-poll" onclick="vote('BVB')">Vote BVB</button>
+<button class="btn-poll" onclick="vote('Bayern')">Vote Bayern</button>
+<button class="btn-poll" onclick="vote('draw')">Vote Draw</button>
+
+<p id="pollResult">Votes - BVB: 0 | Bayern: 0 | Draw: 0</p>
+
+<script>
+let BVBScore = 0;
+let BayernScore = 0;
+let votes = { BVB: 0, Bayern: 0, draw: 0 };
+
+function addGoal(team) {
+  if (team === 'BVB') {
+    BVBScore++;
+    document.getElementById('BVBScore').innerText = BVBScore;
+  } else {
+    BayernScore++;
+    document.getElementById('BayernScore').innerText = BayernScore;
+  }
+}
+
+function vote(team) {
+  votes[team]++;
+  document.getElementById('pollResult').innerText = 'Votes - BVB: ' + votes.BVB + ' | Bayern: ' + votes.Bayern + ' | Draw: ' + votes.draw;
+}
+</script>
+
+</body>
+</html>
